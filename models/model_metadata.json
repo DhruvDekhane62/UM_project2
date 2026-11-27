@@ -1,0 +1,181 @@
+{
+  "random_state": 42,
+  "train_rows": 8000,
+  "test_rows": 2000,
+  "train_churn_rate": 0.2037,
+  "test_churn_rate": 0.2035,
+  "cv_folds": 5,
+  "xgboost_available": true,
+  "best_base_model": "XGBoost",
+  "best_params": {
+    "Logistic Regression": {
+      "C": 0.05
+    },
+    "Decision Tree": {
+      "min_samples_split": 40,
+      "min_samples_leaf": 10,
+      "max_depth": 6,
+      "criterion": "gini"
+    },
+    "Random Forest": {
+      "n_estimators": 250,
+      "min_samples_split": 20,
+      "min_samples_leaf": 10,
+      "max_features": 0.6,
+      "max_depth": 10
+    },
+    "Gradient Boosting": {
+      "subsample": 0.9,
+      "n_estimators": 250,
+      "min_samples_leaf": 5,
+      "max_depth": 4,
+      "learning_rate": 0.03
+    },
+    "XGBoost": {
+      "subsample": 0.9,
+      "n_estimators": 320,
+      "min_child_weight": 5,
+      "max_depth": 5,
+      "learning_rate": 0.03,
+      "colsample_bytree": 0.7
+    }
+  },
+  "calibration_comparison": {
+    "Uncalibrated": {
+      "cv_brier": 0.10203,
+      "cv_roc_auc": 0.86383,
+      "test_brier": 0.09986,
+      "test_roc_auc": 0.86471
+    },
+    "Platt (Sigmoid)": {
+      "cv_brier": 0.10335,
+      "cv_roc_auc": 0.86343,
+      "test_brier": 0.1001,
+      "test_roc_auc": 0.86621
+    },
+    "Isotonic": {
+      "cv_brier": 0.10243,
+      "cv_roc_auc": 0.86345,
+      "test_brier": 0.10005,
+      "test_roc_auc": 0.86453
+    }
+  },
+  "chosen_calibration": "Uncalibrated",
+  "chosen_threshold": 0.32,
+  "validation_threshold_metrics": {
+    "threshold": 0.32,
+    "precision": 0.619,
+    "recall": 0.6368,
+    "f1": 0.6278,
+    "accuracy": 0.8461
+  },
+  "final_test_metrics_default_050": {
+    "accuracy": 0.869,
+    "precision": 0.7935,
+    "recall": 0.4816,
+    "f1": 0.5994,
+    "roc_auc": 0.8647,
+    "pr_auc": 0.715,
+    "brier_score": 0.0999
+  },
+  "final_test_metrics_tuned": {
+    "accuracy": 0.846,
+    "precision": 0.6204,
+    "recall": 0.6265,
+    "f1": 0.6235,
+    "roc_auc": 0.8647,
+    "pr_auc": 0.715,
+    "brier_score": 0.0999
+  },
+  "final_confusion_matrix_050": [
+    [
+      1542,
+      51
+    ],
+    [
+      211,
+      196
+    ]
+  ],
+  "final_confusion_matrix_tuned": [
+    [
+      1437,
+      156
+    ],
+    [
+      152,
+      255
+    ]
+  ],
+  "risk_bands": {
+    "low_max": 0.25,
+    "medium_max": 0.55
+  },
+  "model_comparison": [
+    {
+      "model": "Logistic Regression",
+      "cv_roc_auc": 0.7625,
+      "cv_f1": 0.3043,
+      "cv_brier": 0.1365,
+      "test_accuracy": 0.809,
+      "test_precision": 0.6068,
+      "test_recall": 0.1744,
+      "test_f1": 0.271,
+      "test_roc_auc": 0.7745,
+      "test_pr_auc": 0.478,
+      "test_brier": 0.1348
+    },
+    {
+      "model": "Decision Tree",
+      "cv_roc_auc": 0.8367,
+      "cv_f1": 0.5529,
+      "cv_brier": 0.1093,
+      "test_accuracy": 0.862,
+      "test_precision": 0.7911,
+      "test_recall": 0.4373,
+      "test_f1": 0.5633,
+      "test_roc_auc": 0.8461,
+      "test_pr_auc": 0.6478,
+      "test_brier": 0.1064
+    },
+    {
+      "model": "Random Forest",
+      "cv_roc_auc": 0.8569,
+      "cv_f1": 0.5764,
+      "cv_brier": 0.1045,
+      "test_accuracy": 0.864,
+      "test_precision": 0.7848,
+      "test_recall": 0.457,
+      "test_f1": 0.5776,
+      "test_roc_auc": 0.8587,
+      "test_pr_auc": 0.7005,
+      "test_brier": 0.1021
+    },
+    {
+      "model": "Gradient Boosting",
+      "cv_roc_auc": 0.8637,
+      "cv_f1": 0.5879,
+      "cv_brier": 0.102,
+      "test_accuracy": 0.872,
+      "test_precision": 0.7984,
+      "test_recall": 0.4963,
+      "test_f1": 0.6121,
+      "test_roc_auc": 0.8697,
+      "test_pr_auc": 0.7246,
+      "test_brier": 0.0983
+    },
+    {
+      "model": "XGBoost",
+      "cv_roc_auc": 0.8638,
+      "cv_f1": 0.5897,
+      "cv_brier": 0.102,
+      "test_accuracy": 0.869,
+      "test_precision": 0.7935,
+      "test_recall": 0.4816,
+      "test_f1": 0.5994,
+      "test_roc_auc": 0.8647,
+      "test_pr_auc": 0.715,
+      "test_brier": 0.0999
+    }
+  ]
+}

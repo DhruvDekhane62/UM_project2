@@ -1,0 +1,270 @@
+{
+  "best_base_model": "XGBoost",
+  "chosen_threshold": 0.32,
+  "top_shap_features": [
+    {
+      "feature": "Age",
+      "mean_abs_shap": 0.797980010509491
+    },
+    {
+      "feature": "NumOfProducts",
+      "mean_abs_shap": 0.7043700218200684
+    },
+    {
+      "feature": "IsActiveMember",
+      "mean_abs_shap": 0.2828400135040283
+    },
+    {
+      "feature": "Gender_Male",
+      "mean_abs_shap": 0.24083000421524048
+    },
+    {
+      "feature": "Geography_Germany",
+      "mean_abs_shap": 0.2214999943971634
+    },
+    {
+      "feature": "Balance",
+      "mean_abs_shap": 0.14688999950885773
+    },
+    {
+      "feature": "EngagementProduct",
+      "mean_abs_shap": 0.14670999348163605
+    },
+    {
+      "feature": "BalanceSalaryRatio",
+      "mean_abs_shap": 0.14211000502109528
+    },
+    {
+      "feature": "EstimatedSalary",
+      "mean_abs_shap": 0.09636999666690826
+    },
+    {
+      "feature": "CreditScore",
+      "mean_abs_shap": 0.09284000098705292
+    }
+  ],
+  "top_builtin_features": [
+    {
+      "feature": "NumOfProducts",
+      "model_importance": 0.23836
+    },
+    {
+      "feature": "Age",
+      "model_importance": 0.14936
+    },
+    {
+      "feature": "EngagementProduct",
+      "model_importance": 0.13367
+    },
+    {
+      "feature": "IsActiveMember",
+      "model_importance": 0.11495
+    },
+    {
+      "feature": "Geography_Germany",
+      "model_importance": 0.08777
+    },
+    {
+      "feature": "Balance",
+      "model_importance": 0.04168
+    },
+    {
+      "feature": "BalanceSalaryRatio",
+      "model_importance": 0.03745
+    },
+    {
+      "feature": "Gender_Male",
+      "model_importance": 0.03521
+    },
+    {
+      "feature": "Geography_Spain",
+      "model_importance": 0.02657
+    },
+    {
+      "feature": "AgeTenure",
+      "model_importance": 0.02628
+    }
+  ],
+  "permutation_importance": [
+    {
+      "raw_feature": "NumOfProducts",
+      "perm_importance_mean": 0.12405,
+      "perm_importance_std": 0.01021
+    },
+    {
+      "raw_feature": "Age",
+      "perm_importance_mean": 0.1213,
+      "perm_importance_std": 0.00829
+    },
+    {
+      "raw_feature": "Balance",
+      "perm_importance_mean": 0.03646,
+      "perm_importance_std": 0.00598
+    },
+    {
+      "raw_feature": "IsActiveMember",
+      "perm_importance_mean": 0.03073,
+      "perm_importance_std": 0.0048
+    },
+    {
+      "raw_feature": "Geography",
+      "perm_importance_mean": 0.02344,
+      "perm_importance_std": 0.00195
+    },
+    {
+      "raw_feature": "Gender",
+      "perm_importance_mean": 0.00795,
+      "perm_importance_std": 0.00169
+    },
+    {
+      "raw_feature": "HasCrCard",
+      "perm_importance_mean": -0.00018,
+      "perm_importance_std": 0.00025
+    },
+    {
+      "raw_feature": "CreditScore",
+      "perm_importance_mean": -0.0005,
+      "perm_importance_std": 0.0014
+    },
+    {
+      "raw_feature": "Tenure",
+      "perm_importance_mean": -0.00075,
+      "perm_importance_std": 0.00133
+    },
+    {
+      "raw_feature": "EstimatedSalary",
+      "perm_importance_mean": -0.00133,
+      "perm_importance_std": 0.00168
+    }
+  ],
+  "individual_shap_cases": [
+    {
+      "case": "high",
+      "predicted_proba": 0.9945,
+      "actual_exited": 1,
+      "raw_features": {
+        "CreditScore": 834,
+        "Geography": "Germany",
+        "Gender": "Female",
+        "Age": 57,
+        "Tenure": 8,
+        "Balance": 112281.6,
+        "NumOfProducts": 3,
+        "HasCrCard": 1,
+        "IsActiveMember": 0,
+        "EstimatedSalary": 140225.14
+      }
+    },
+    {
+      "case": "borderline",
+      "predicted_proba": 0.3199,
+      "actual_exited": 0,
+      "raw_features": {
+        "CreditScore": 562,
+        "Geography": "Spain",
+        "Gender": "Male",
+        "Age": 36,
+        "Tenure": 5,
+        "Balance": 0.0,
+        "NumOfProducts": 1,
+        "HasCrCard": 0,
+        "IsActiveMember": 1,
+        "EstimatedSalary": 182843.24
+      }
+    },
+    {
+      "case": "low",
+      "predicted_proba": 0.0034,
+      "actual_exited": 0,
+      "raw_features": {
+        "CreditScore": 638,
+        "Geography": "France",
+        "Gender": "Male",
+        "Age": 24,
+        "Tenure": 1,
+        "Balance": 0.0,
+        "NumOfProducts": 2,
+        "HasCrCard": 0,
+        "IsActiveMember": 1,
+        "EstimatedSalary": 162597.15
+      }
+    }
+  ],
+  "fairness_metrics": [
+    {
+      "attribute": "Gender",
+      "group": "Female",
+      "count": 930,
+      "actual_churn_rate": 0.2505,
+      "mean_predicted_proba": 0.24,
+      "predicted_positive_rate": 0.2516,
+      "accuracy": 0.8226,
+      "precision": 0.6453,
+      "recall": 0.6481,
+      "f1": 0.6467,
+      "roc_auc": 0.8622,
+      "fpr": 0.1191,
+      "fnr": 0.3519
+    },
+    {
+      "attribute": "Gender",
+      "group": "Male",
+      "count": 1070,
+      "actual_churn_rate": 0.1626,
+      "mean_predicted_proba": 0.1722,
+      "predicted_positive_rate": 0.1654,
+      "accuracy": 0.8664,
+      "precision": 0.5876,
+      "recall": 0.5977,
+      "f1": 0.5926,
+      "roc_auc": 0.859,
+      "fpr": 0.0815,
+      "fnr": 0.4023
+    },
+    {
+      "attribute": "Geography",
+      "group": "France",
+      "count": 1021,
+      "actual_churn_rate": 0.1714,
+      "mean_predicted_proba": 0.1626,
+      "predicted_positive_rate": 0.1548,
+      "accuracy": 0.8599,
+      "precision": 0.6013,
+      "recall": 0.5429,
+      "f1": 0.5706,
+      "roc_auc": 0.8525,
+      "fpr": 0.0745,
+      "fnr": 0.4571
+    },
+    {
+      "attribute": "Geography",
+      "group": "Germany",
+      "count": 504,
+      "actual_churn_rate": 0.2996,
+      "mean_predicted_proba": 0.3157,
+      "predicted_positive_rate": 0.3492,
+      "accuracy": 0.7956,
+      "precision": 0.6364,
+      "recall": 0.7417,
+      "f1": 0.685,
+      "roc_auc": 0.8633,
+      "fpr": 0.1813,
+      "fnr": 0.2583
+    },
+    {
+      "attribute": "Geography",
+      "group": "Spain",
+      "count": 475,
+      "actual_churn_rate": 0.1705,
+      "mean_predicted_proba": 0.1733,
+      "predicted_positive_rate": 0.1621,
+      "accuracy": 0.8695,
+      "precision": 0.6234,
+      "recall": 0.5926,
+      "f1": 0.6076,
+      "roc_auc": 0.8697,
+      "fpr": 0.0736,
+      "fnr": 0.4074
+    }
+  ]
+}
