@@ -2,6 +2,8 @@
 
 End-to-end machine learning system for predicting retail bank customer churn (`Exited`), producing calibrated churn probabilities, explaining drivers via SHAP and partial dependence plots, auditing demographic fairness, and serving live interactive risk scoring + what-if retention simulations through Streamlit.
 
+**Live Deployed Dashboard:** https://umproject2-rbxx5gju7gghetwrblmkqc.streamlit.app/
+
 ## Repository Structure
 
 ```text
@@ -54,6 +56,9 @@ Optional flags:
 - `python run_all.py --skip-docs` (skip DOCX/PDF export)
 
 ## Run the Streamlit Dashboard
+
+- **Live App:** https://umproject2-rbxx5gju7gghetwrblmkqc.streamlit.app/
+- **Run Locally:**
 
 ```powershell
 .\.venv\Scripts\streamlit.exe run app.py
